@@ -28,16 +28,22 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.util.List;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 import com.soundtracker.catalog.Track;
 import com.soundtracker.catalog.TrackEnrichment;
 import com.soundtracker.map.TrackMapMarker;
+import com.soundtracker.route.Heading;
+import com.soundtracker.route.RouteAdvisor;
+import com.soundtracker.route.RouteStep;
+import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.util.LinkBrowser;
 
@@ -47,10 +53,18 @@ import net.runelite.client.util.LinkBrowser;
  */
 class TrackDetailView extends JPanel
 {
-	TrackDetailView(Track track, TrackMapMarker mapMarker, Runnable onBack)
+	private static final int SUGGESTIONS = 3;
+
+	private final WorldPoint target;
+	// "You are about 120 tiles north of it.", kept current as the player moves
+	private final JTextArea liveLine = Sections.wrappedText("");
+
+	TrackDetailView(Track track, TrackMapMarker mapMarker, RouteAdvisor advisor, RouteActions actions,
+		WorldPoint player, Runnable onBack)
 	{
 		setLayout(new BorderLayout());
 		setBackground(ColorScheme.DARK_GRAY_COLOR);
+		this.target = track.mapPoint();
 		TrackEnrichment e = track.getEnrichment();
 
 		JPanel top = new JPanel(new BorderLayout(0, 4));
@@ -85,7 +99,8 @@ class TrackDetailView extends JPanel
 		body.add(section("How to unlock", how.isEmpty() ? "No hint is known for this track." : how));
 		if (e.getLocation() != null)
 		{
-			body.add(section("Where it plays", e.getLocation()));
+			body.add(section("Where it plays", track.isMapApprox()
+				? e.getLocation() + " (map point is the area's, not the exact spot)" : e.getLocation()));
 		}
 		if (e.getQuest() != null)
 		{
@@ -94,6 +109,29 @@ class TrackDetailView extends JPanel
 		if (e.getMembers() != null)
 		{
 			body.add(section("Members", e.getMembers() ? "Yes" : "No"));
+		}
+		if (target != null)
+		{
+			StringBuilder advice = new StringBuilder();
+			if (e.getLocationTeleport() != null)
+			{
+				advice.append("Wiki suggests: ").append(e.getLocationTeleport()).append("\n\n");
+			}
+			List<RouteStep> steps = advisor.suggest(target, SUGGESTIONS);
+			for (int i = 0; i < steps.size(); i++)
+			{
+				advice.append(i + 1).append(". ").append(steps.get(i).describe()).append('\n');
+			}
+			if (steps.isEmpty() && advice.length() == 0)
+			{
+				advice.append("No teleport data is available.");
+			}
+			String heading = track.isMapApprox() ? "Getting there (approximate spot)" : "Getting there";
+			JPanel gettingThere = sectionPanel(heading, advice.toString().trim());
+			liveLine.setForeground(ColorScheme.BRAND_ORANGE);
+			gettingThere.add(liveLine, BorderLayout.SOUTH);
+			body.add(spaced(gettingThere));
+			updatePlayer(player);
 		}
 		if (track.isClueTrack())
 		{
@@ -119,32 +157,68 @@ class TrackDetailView extends JPanel
 		scroll.getVerticalScrollBar().setUnitIncrement(16);
 		add(scroll, BorderLayout.CENTER);
 
-		JPanel buttons = new JPanel(new GridLayout(1, 2, 4, 0));
+		JPanel buttons = new JPanel(new GridLayout(1, 3, 4, 0));
 		buttons.setBackground(ColorScheme.DARK_GRAY_COLOR);
 		buttons.setBorder(new EmptyBorder(6, 8, 8, 8));
-		JButton map = new JButton("Show on map");
+		JButton map = new JButton("Map");
 		map.setFocusable(false);
 		map.setEnabled(track.hasMap());
 		map.setToolTipText(!track.hasMap() ? "No map location is known for this track"
 			: e.getEntrance() != null ? "Mark the entrance to " + e.getEntrance().getName() + " and where this track plays"
 			: "Mark where this track plays on the world map");
 		map.addActionListener(ev -> mapMarker.show(track));
+		JButton route = new JButton("Route");
+		route.setFocusable(false);
+		boolean canRoute = track.hasMap() && actions.routingAvailable();
+		route.setEnabled(canRoute);
+		route.setToolTipText(!track.hasMap() ? "No map location is known for this track"
+			: canRoute ? "Ask the Shortest Path plugin for a walking route"
+			: "Enable the Shortest Path plugin to get a walking route");
+		route.addActionListener(ev -> actions.routeRequested());
 		JButton wiki = new JButton("Wiki");
 		wiki.setFocusable(false);
 		wiki.setEnabled(e.getWikiUrl() != null);
 		wiki.addActionListener(ev -> LinkBrowser.browse(e.getWikiUrl()));
 		buttons.add(map);
+		buttons.add(route);
 		buttons.add(wiki);
 		add(buttons, BorderLayout.SOUTH);
 	}
 
+	/** EDT. Refreshes the "You are ..." line; a null point means the player is not in game. */
+	void updatePlayer(WorldPoint player)
+	{
+		if (target == null)
+		{
+			return;
+		}
+		if (player == null)
+		{
+			liveLine.setText("Log in to see your distance.");
+			return;
+		}
+		// "you are ... of it" wants the player's bearing from the spot, not the spot's from the player
+		String where = Heading.describe(target, player);
+		liveLine.setText("here".equals(where) ? "You are here." : "You are " + where + " of it.");
+	}
+
 	private static JComponent section(String heading, String text)
+	{
+		return spaced(sectionPanel(heading, text));
+	}
+
+	private static JPanel sectionPanel(String heading, String text)
 	{
 		JPanel panel = new JPanel(new BorderLayout(0, 3));
 		panel.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		panel.setBorder(new EmptyBorder(6, 8, 8, 8));
 		panel.add(Sections.heading(heading), BorderLayout.NORTH);
 		panel.add(Sections.wrappedText(text), BorderLayout.CENTER);
+		return panel;
+	}
+
+	private static JComponent spaced(JPanel panel)
+	{
 		JPanel spaced = new JPanel(new BorderLayout());
 		spaced.setOpaque(false);
 		spaced.setBorder(new EmptyBorder(0, 0, 6, 0));

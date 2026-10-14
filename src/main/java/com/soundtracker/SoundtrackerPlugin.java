@@ -221,7 +221,7 @@ public class SoundtrackerPlugin extends Plugin
 		routeTarget = new RouteTarget(client, mapMarker, shortestPath, config);
 		routeOverlay = new RouteMapOverlay(client, worldMapOverlay, routeTarget, playerTracker);
 		overlayManager.add(routeOverlay);
-		panel = new SoundtrackerPanel(config, mapMarker);
+		panel = new SoundtrackerPanel(config, mapMarker, routeAdvisor, routeActions);
 		final BufferedImage icon = ImageUtil.loadImageResource(getClass(), "panel_icon.png");
 		navButton = NavigationButton.builder()
 			.tooltip("Soundtracker")

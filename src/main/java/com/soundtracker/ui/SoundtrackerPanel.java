@@ -47,6 +47,7 @@ import com.soundtracker.catalog.TrackFilter;
 import com.soundtracker.catalog.TrackFilter.LockFilter;
 import com.soundtracker.catalog.TrackFilter.SortMode;
 import com.soundtracker.map.TrackMapMarker;
+import com.soundtracker.route.RouteAdvisor;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.PluginPanel;
@@ -56,6 +57,8 @@ public class SoundtrackerPanel extends PluginPanel
 {
 	private final SoundtrackerConfig config;
 	private final TrackMapMarker mapMarker;
+	private final RouteAdvisor advisor;
+	private final RouteActions actions;
 
 	private final ProgressHeader header = new ProgressHeader();
 	private final JTextField search = new JTextField();
@@ -75,12 +78,18 @@ public class SoundtrackerPanel extends PluginPanel
 	// a rebuild has changed its row count
 	private Track detailTrack;
 	private int detailScroll;
+	private TrackDetailView detailView;
+	// the player's last known tile, so a detail page opens with its distance line already right
+	private WorldPoint lastPlayer;
 
-	public SoundtrackerPanel(SoundtrackerConfig config, TrackMapMarker mapMarker)
+	public SoundtrackerPanel(SoundtrackerConfig config, TrackMapMarker mapMarker, RouteAdvisor advisor,
+		RouteActions actions)
 	{
 		super(false);
 		this.config = config;
 		this.mapMarker = mapMarker;
+		this.advisor = advisor;
+		this.actions = actions;
 		setLayout(new BorderLayout());
 		setBackground(ColorScheme.DARK_GRAY_COLOR);
 
@@ -180,6 +189,11 @@ public class SoundtrackerPanel extends PluginPanel
 	/** The player's position changed (or became unknown); refreshes the open detail page. */
 	public void onPlayerMoved(WorldPoint point)
 	{
+		lastPlayer = point;
+		if (detailView != null)
+		{
+			detailView.updatePlayer(point);
+		}
 	}
 
 	/** A config item changed; re-apply the holiday visibility. */
@@ -221,19 +235,23 @@ public class SoundtrackerPanel extends PluginPanel
 		detailTrack = track;
 		detailScroll = scroll;
 		removeAll();
-		add(new TrackDetailView(track, mapMarker, () -> showList(scroll)), BorderLayout.CENTER);
+		detailView = new TrackDetailView(track, mapMarker, advisor, actions, lastPlayer, () -> showList(scroll));
+		add(detailView, BorderLayout.CENTER);
 		revalidate();
 		repaint();
+		actions.opened(track);
 	}
 
 	void showList(int scrollValue)
 	{
 		detailTrack = null;
+		detailView = null;
 		removeAll();
 		add(listPage, BorderLayout.CENTER);
 		revalidate();
 		repaint();
 		SwingUtilities.invokeLater(() -> listScroll.getVerticalScrollBar().setValue(scrollValue));
+		actions.closed();
 	}
 
 	int listScrollValue()
