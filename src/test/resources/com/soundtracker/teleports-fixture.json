@@ -1,0 +1,5 @@
+[
+ {"name": "Falador Teleport", "how": "Standard spellbook, level 37 Magic", "kind": "spell", "x": 2965, "y": 3379, "plane": 0, "members": false},
+ {"name": "Fairy ring BKR", "how": "Fairy ring", "kind": "fairy-ring", "x": 3469, "y": 3431, "plane": 0, "members": true},
+ {"how": "nameless row is dropped", "kind": "other", "x": 1, "y": 1, "plane": 0, "members": false}
+]
