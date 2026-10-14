@@ -34,20 +34,33 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.GameTick;
 import net.runelite.api.events.VarbitChanged;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.plugins.PluginManager;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.ui.overlay.OverlayManager;
+import net.runelite.client.ui.overlay.worldmap.WorldMapOverlay;
 import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
 import net.runelite.client.util.ImageUtil;
 import com.soundtracker.catalog.EnrichmentStore;
+import com.soundtracker.catalog.Track;
 import com.soundtracker.catalog.TrackCatalog;
 import com.soundtracker.map.TrackMapMarker;
+import com.soundtracker.route.PlayerTracker;
+import com.soundtracker.route.RouteAdvisor;
+import com.soundtracker.route.RouteMapOverlay;
+import com.soundtracker.route.RouteTarget;
+import com.soundtracker.route.ShortestPathBridge;
+import com.soundtracker.route.TeleportStore;
+import com.soundtracker.ui.RouteActions;
 import com.soundtracker.ui.SoundtrackerPanel;
 
 @Slf4j
@@ -59,6 +72,7 @@ import com.soundtracker.ui.SoundtrackerPanel;
 public class SoundtrackerPlugin extends Plugin
 {
 	static final String TRACKS_RESOURCE = "/com/soundtracker/tracks.json";
+	static final String TELEPORTS_RESOURCE = "/com/soundtracker/teleports.json";
 
 	@Inject
 	private Client client;
@@ -74,6 +88,14 @@ public class SoundtrackerPlugin extends Plugin
 	private SoundtrackerConfig config;
 	@Inject
 	private WorldMapPointManager worldMapPointManager;
+	@Inject
+	private OverlayManager overlayManager;
+	@Inject
+	private WorldMapOverlay worldMapOverlay;
+	@Inject
+	private EventBus eventBus;
+	@Inject
+	private PluginManager pluginManager;
 
 	// written on the EDT in startUp/shutDown, read on the client thread (event subscribers)
 	private volatile EnrichmentStore enrichmentStore;
@@ -81,9 +103,79 @@ public class SoundtrackerPlugin extends Plugin
 	private volatile SoundtrackerPanel panel;
 	private NavigationButton navButton;
 	private volatile TrackMapMarker mapMarker;
+	private volatile TeleportStore teleportStore;
+	private volatile RouteAdvisor routeAdvisor;
+	private volatile PlayerTracker playerTracker;
+	private volatile ShortestPathBridge shortestPath;
+	private volatile RouteTarget routeTarget;
+	private volatile RouteMapOverlay routeOverlay;
 	// set on the client thread once tracks.json is parsed; the catalog must not read rows
 	// before then or every track would be joined to an empty enrichment for the whole run
 	private volatile boolean dataReady;
+
+	// the player moved: the target re-checks its hint arrow here on the client thread, and the
+	// open detail page gets its distance line refreshed on the EDT
+	private final PlayerTracker.Listener onPlayerMoved = point ->
+	{
+		RouteTarget rt = routeTarget;
+		if (rt != null)
+		{
+			rt.onPlayerMoved(point);
+		}
+		SwingUtilities.invokeLater(() ->
+		{
+			if (panel != null)
+			{
+				panel.onPlayerMoved(point);
+			}
+		});
+	};
+
+	private final RouteActions routeActions = new RouteActions()
+	{
+		@Override
+		public void opened(Track track)
+		{
+			clientThread.invoke(() ->
+			{
+				if (routeTarget != null)
+				{
+					routeTarget.set(track);
+				}
+			});
+		}
+
+		@Override
+		public void closed()
+		{
+			clientThread.invoke(() ->
+			{
+				if (routeTarget != null)
+				{
+					routeTarget.clear();
+				}
+			});
+		}
+
+		@Override
+		public void routeRequested()
+		{
+			clientThread.invoke(() ->
+			{
+				if (routeTarget != null)
+				{
+					routeTarget.route();
+				}
+			});
+		}
+
+		@Override
+		public boolean routingAvailable()
+		{
+			ShortestPathBridge b = shortestPath;
+			return b != null && b.isAvailable();
+		}
+	};
 
 	private final TrackCatalog.Listener toPanel = tracks ->
 		SwingUtilities.invokeLater(() ->
@@ -121,6 +213,14 @@ public class SoundtrackerPlugin extends Plugin
 			markerIcon = null;
 		}
 		mapMarker = new TrackMapMarker(client, clientThread, worldMapPointManager, markerIcon);
+		teleportStore = new TeleportStore(gson, TELEPORTS_RESOURCE);
+		routeAdvisor = new RouteAdvisor(teleportStore);
+		playerTracker = new PlayerTracker(client);
+		playerTracker.addListener(onPlayerMoved);
+		shortestPath = new ShortestPathBridge(pluginManager, eventBus);
+		routeTarget = new RouteTarget(client, mapMarker, shortestPath, config);
+		routeOverlay = new RouteMapOverlay(client, worldMapOverlay, routeTarget, playerTracker);
+		overlayManager.add(routeOverlay);
 		panel = new SoundtrackerPanel(config, mapMarker);
 		final BufferedImage icon = ImageUtil.loadImageResource(getClass(), "panel_icon.png");
 		navButton = NavigationButton.builder()
@@ -133,10 +233,12 @@ public class SoundtrackerPlugin extends Plugin
 
 		// parse the bundled JSON off the client thread, then load the catalog if already in game
 		final EnrichmentStore store = enrichmentStore;
+		final TeleportStore teleports = teleportStore;
 		final TrackCatalog cat = catalog;
 		executor.execute(() ->
 		{
 			store.load();
+			teleports.load();
 			clientThread.invoke(() ->
 			{
 				if (catalog != cat)
@@ -155,6 +257,25 @@ public class SoundtrackerPlugin extends Plugin
 	@Override
 	protected void shutDown()
 	{
+		if (routeOverlay != null)
+		{
+			overlayManager.remove(routeOverlay);
+			routeOverlay = null;
+		}
+		final RouteTarget rt = routeTarget;
+		if (rt != null)
+		{
+			clientThread.invoke(rt::clear);
+			routeTarget = null;
+		}
+		if (playerTracker != null)
+		{
+			playerTracker.removeListener(onPlayerMoved);
+			playerTracker = null;
+		}
+		shortestPath = null;
+		routeAdvisor = null;
+		teleportStore = null;
 		if (catalog != null)
 		{
 			catalog.removeListener(toPanel);
@@ -195,6 +316,24 @@ public class SoundtrackerPlugin extends Plugin
 		else if (event.getGameState() == GameState.LOGIN_SCREEN)
 		{
 			catalog.reset();
+			if (playerTracker != null)
+			{
+				playerTracker.reset();
+			}
+			if (routeTarget != null)
+			{
+				routeTarget.clear();
+			}
+		}
+	}
+
+	@Subscribe
+	public void onGameTick(GameTick event)
+	{
+		PlayerTracker pt = playerTracker;
+		if (pt != null)
+		{
+			pt.onGameTick();
 		}
 	}
 

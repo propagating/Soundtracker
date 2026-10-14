@@ -47,6 +47,7 @@ import com.soundtracker.catalog.TrackFilter;
 import com.soundtracker.catalog.TrackFilter.LockFilter;
 import com.soundtracker.catalog.TrackFilter.SortMode;
 import com.soundtracker.map.TrackMapMarker;
+import net.runelite.api.coords.WorldPoint;
 import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.PluginPanel;
 
@@ -174,6 +175,11 @@ public class SoundtrackerPanel extends PluginPanel
 				showDetail(fresh, detailScroll);
 			}
 		}
+	}
+
+	/** The player's position changed (or became unknown); refreshes the open detail page. */
+	public void onPlayerMoved(WorldPoint point)
+	{
 	}
 
 	/** A config item changed; re-apply the holiday visibility. */
