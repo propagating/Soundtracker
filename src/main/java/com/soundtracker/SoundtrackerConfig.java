@@ -54,4 +54,37 @@ public interface SoundtrackerConfig extends Config
 	{
 		return false;
 	}
+
+	@ConfigItem(
+		keyName = "autoMarkOnOpen",
+		name = "Mark map when opening a track",
+		description = "Put the track's marker on the world map as soon as its page opens",
+		position = 3
+	)
+	default boolean autoMarkOnOpen()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "hintArrow",
+		name = "Hint arrow when close",
+		description = "Show the in-game hint arrow once the open track's location is within 100 tiles of you",
+		position = 4
+	)
+	default boolean hintArrow()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "autoRoute",
+		name = "Route automatically with Shortest Path",
+		description = "When the Shortest Path plugin is enabled, send it the track's location as soon as its page opens",
+		position = 5
+	)
+	default boolean autoRoute()
+	{
+		return false;
+	}
 }
