@@ -11,7 +11,9 @@
     "entrance": {"x": 3040, "y": 3230, "plane": 0, "name": "Test Cave"},
     "wikiUrl": "https://oldschool.runescape.wiki/w/Sea_Shanty_2",
     "clueTier": "hard",
-    "clueNote": "Requires completion of Bone Voyage."
+    "clueNote": "Requires completion of Bone Voyage.",
+    "mapApprox": false,
+    "locationTeleport": null
   },
   {
     "cacheid": null,
@@ -21,9 +23,11 @@
     "quest": "Some Quest",
     "unlockdetail": null,
     "members": true,
-    "map": null,
+    "map": {"x": 3010, "y": 3486, "plane": 0},
     "wikiUrl": "https://oldschool.runescape.wiki/w/Nameless_Track",
     "clueTier": null,
-    "clueNote": null
+    "clueNote": null,
+    "mapApprox": true,
+    "locationTeleport": "Lassar Teleport"
   }
 ]

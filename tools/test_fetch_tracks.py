@@ -396,5 +396,75 @@ class CeciliaTest(unittest.TestCase):
         self.assertIsNone(rec["clueNote"])
 
 
+ICE_MOUNTAIN = """{{Infobox Location
+|name = Ice Mountain
+|members = No
+|location = [[Asgarnia]]
+|teleport = [[Lassar Teleport]]
+|music = [[Alone]]
+|map = {{Map|name=Ice Mountain|x=3010|y=3486|height=400}}
+}}
+Ice Mountain is a mountain.
+"""
+
+BRIMHAVEN = """{{Infobox Dungeon
+|name = Brimhaven Dungeon
+|teleport = [[Amulet of glory]] to [[Karamja]], then walk
+|map = {{Map|2745,9490|mtype=pin}}
+}}
+"""
+
+
+class LocationFallbackTest(unittest.TestCase):
+    def test_reads_map_and_teleport_from_infobox_location(self):
+        info = ft.parse_location_page(ICE_MOUNTAIN)
+        self.assertEqual(info, {"map": {"x": 3010, "y": 3486, "plane": 0}, "teleport": "Lassar Teleport"})
+
+    def test_any_infobox_with_a_map_counts(self):
+        info = ft.parse_location_page(BRIMHAVEN)
+        self.assertEqual(info["map"], {"x": 2745, "y": 9490, "plane": 0})
+        self.assertEqual(info["teleport"], "Amulet of glory to Karamja, then walk")
+
+    def test_page_without_map(self):
+        self.assertEqual(ft.parse_location_page("Just prose."), {"map": None, "teleport": None})
+
+    def test_fallback_fills_only_rows_without_a_map(self):
+        rows = [
+            {"name": "Alone", "region": "Ice Mountain", "map": None, "mapApprox": False, "locationTeleport": None},
+            {"name": "Vision", "region": "Wizards' Tower", "map": {"x": 1, "y": 2, "plane": 0}, "mapApprox": False, "locationTeleport": None},
+            {"name": "Lost", "region": None, "map": None, "mapApprox": False, "locationTeleport": None},
+        ]
+        out, filled = ft.apply_location_fallback(rows, {"Ice Mountain": ICE_MOUNTAIN})
+        self.assertEqual(filled, 1)
+        self.assertEqual(out[0]["map"], {"x": 3010, "y": 3486, "plane": 0})
+        self.assertTrue(out[0]["mapApprox"])
+        self.assertEqual(out[0]["locationTeleport"], "Lassar Teleport")
+        self.assertFalse(out[1]["mapApprox"])
+        self.assertIsNone(out[2]["map"])
+        self.assertIsNone(rows[0]["map"], "must not mutate input")
+
+    def test_build_record_defaults_new_fields(self):
+        rec = ft.build_record("Odd Track", "{{Infobox Music\n|location = [[Varrock]]\n}}")
+        self.assertFalse(rec["mapApprox"])
+        self.assertIsNone(rec["locationTeleport"])
+
+    def test_final_titles_follow_normalisation_then_redirects_for_every_requested_title(self):
+        # the API reports "Witch's house" -> "Witch's House" as a redirect, and "wizards tower"
+        # -> "Wizards tower" -> "Wizards' Tower" as a normalisation followed by a redirect; a
+        # page requested directly as well as through a redirect must resolve for both askers
+        query = {
+            "normalized": [{"from": "wizards tower", "to": "Wizards tower"}],
+            "redirects": [{"from": "Witch's house", "to": "Witch's House"},
+                          {"from": "Wizards tower", "to": "Wizards' Tower"}],
+        }
+        asked = ["Witch's house", "wizards tower", "Wizards' Tower", "Lumbridge"]
+        self.assertEqual(ft.final_titles(query, asked), {
+            "Witch's house": "Witch's House",
+            "wizards tower": "Wizards' Tower",
+            "Wizards' Tower": "Wizards' Tower",
+            "Lumbridge": "Lumbridge",
+        })
+
+
 if __name__ == "__main__":
     unittest.main()

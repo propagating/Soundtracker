@@ -28,6 +28,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
@@ -81,5 +82,19 @@ public class CapeProgressTest
 			.map(TrackEnrichment.MapPoint.builder().build()).build();
 		assertTrue(track("A", false, false).toBuilder().enrichment(withMap).build().hasMap());
 		assertFalse(track("A", false, false).hasMap());
+	}
+
+	@Test
+	public void mapPointAndApproxFlag()
+	{
+		TrackEnrichment e = TrackEnrichment.builder()
+			.map(TrackEnrichment.MapPoint.builder().x(10).y(20).plane(1).build())
+			.mapApprox(Boolean.TRUE)
+			.build();
+		Track t = track("A", false, false).toBuilder().enrichment(e).build();
+		assertEquals(new net.runelite.api.coords.WorldPoint(10, 20, 1), t.mapPoint());
+		assertTrue(t.isMapApprox());
+		assertNull(track("B", false, false).mapPoint());
+		assertFalse(track("B", false, false).isMapApprox());
 	}
 }

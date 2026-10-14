@@ -67,7 +67,9 @@ public class EnrichmentStoreTest
 	{
 		TrackEnrichment hit = loaded().find(-1, "  nameless TRACK ");
 		assertEquals("Some Quest", hit.getQuest());
-		assertNull(hit.getMap());
+		assertEquals(Boolean.TRUE, hit.getMapApprox());
+		assertEquals("Lassar Teleport", hit.getLocationTeleport());
+		assertEquals(3010, hit.getMap().getX());
 	}
 
 	@Test

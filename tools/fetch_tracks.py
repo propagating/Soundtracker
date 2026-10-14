@@ -314,6 +314,8 @@ def build_record(title, wikitext, map_pages=None):
         "wikiUrl": WIKI + urllib.parse.quote(title.replace(" ", "_")),
         "clueTier": None,
         "clueNote": None,
+        "mapApprox": False,
+        "locationTeleport": None,
         "entrance": None,
     }
 
@@ -480,6 +482,43 @@ def dedupe_cacheids(rows):
     return [dict(r, cacheid=None) if id(r) in losers else r for r in rows]
 
 
+# ---------- location-page fallback ----------
+# Many track pages have no map of their own. The first location linked in the
+# track's |location= usually has an infobox with a map pin and a "teleport" hint,
+# which is close enough to route to; such points are flagged approximate.
+
+_INFOBOX = re.compile(r"\{\{\s*(Infobox [A-Za-z ]+?)\s*(?=[|}\n])")
+
+
+def parse_location_page(text):
+    """Map point and teleport hint from the first infobox on a location page that has a map."""
+    for m in _INFOBOX.finditer(text or ""):
+        body = find_template(text, m.group(1))
+        if body is None:
+            continue
+        p = split_params(body)
+        point = parse_map(p.get("map"))
+        if point is None:
+            continue
+        return {"map": point, "teleport": normalize_optional(strip_markup(p.get("teleport")))}
+    return {"map": None, "teleport": None}
+
+
+def apply_location_fallback(rows, pages):
+    """Copies of rows; those with no map take the map/teleport of their region page when it has one."""
+    out = []
+    filled = 0
+    for r in rows:
+        if r["map"] is None and r.get("region") and r["region"] in pages:
+            info = parse_location_page(pages[r["region"]])
+            if info["map"] is not None:
+                out.append(dict(r, map=info["map"], mapApprox=True, locationTeleport=info["teleport"]))
+                filled += 1
+                continue
+        out.append(r)
+    return out, filled
+
+
 # ---------- wiki API ----------
 
 def fetch_pages():
@@ -513,14 +552,33 @@ def fetch_pages():
         time.sleep(0.5)
 
 
+def final_titles(query, requested):
+    """{requested title: the page title it ends up at} through the normalisations and redirects a
+    query result reports. Several requested titles can land on the same page, and a title that
+    needs neither step maps to itself."""
+    step = {}
+    for s in query.get("normalized", []) + query.get("redirects", []):
+        step[s["from"]] = s["to"]
+    out = {}
+    for title in requested:
+        cur, seen = title, set()
+        while cur in step and cur not in seen:
+            seen.add(cur)
+            cur = step[cur]
+        out[title] = cur
+    return out
+
+
 def fetch_titles(titles):
-    """Yield (title, wikitext) for explicit page titles, queried in batches of 50."""
+    """Yield (title, wikitext) for explicit page titles, queried in batches of 50. Redirects
+    are followed; the text comes back under each title that was asked for."""
     titles = sorted(titles)
     for i in range(0, len(titles), 50):
         batch = titles[i:i + 50]
         params = {
             "action": "query",
             "titles": "|".join(batch),
+            "redirects": "1",
             "prop": "revisions",
             "rvprop": "content",
             "rvslots": "main",
@@ -530,10 +588,15 @@ def fetch_titles(titles):
         req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.load(resp)
-        for page in data.get("query", {}).get("pages", []):
+        query = data.get("query", {})
+        texts = {}
+        for page in query.get("pages", []):
             revs = page.get("revisions") or []
             if revs:
-                yield page["title"], revs[0]["slots"]["main"]["content"]
+                texts[page["title"]] = revs[0]["slots"]["main"]["content"]
+        for title, final in final_titles(query, batch).items():
+            if final in texts:
+                yield title, texts[final]
         time.sleep(0.5)
 
 
@@ -574,6 +637,11 @@ def main(argv):
     clues = parse_cecilia_tracks(next(iter(clue_pages.values()), ""))
     rows, unmatched_clues = attach_clue_tiers(rows, clues)
 
+    # before the entrances, so a fallback point that lies in a dungeon gets one too
+    need = sorted({r["region"] for r in rows if r["map"] is None and r.get("region")})
+    region_pages = dict(fetch_titles(need)) if need else {}
+    rows, filled = apply_location_fallback(rows, region_pages)
+
     entrances = json.loads(ENTRANCES_FILE.read_text(encoding="utf-8"))
     rows, with_entrance = attach_entrances(rows, entrances)
     underground = sum(1 for r in rows if r["map"] and r["map"]["y"] >= UNDERGROUND_Y)
@@ -586,7 +654,7 @@ def main(argv):
     print(f"pages {pages}, records {records}, with cacheid {with_cache}, with map {with_map}, "
           f"without location {no_loc}, cacheid collisions resolved {collisions}, "
           f"clue tracks {len(clues) - len(unmatched_clues)} of {len(clues)}, "
-          f"entrances for {with_entrance} of {underground} underground tracks")
+          f"entrances for {with_entrance} of {underground} underground tracks, fallback maps {filled}")
     if unmatched_clues:
         print("clue tracks with no matching row: " + ", ".join(unmatched_clues))
     print(f"wrote {out}")

@@ -54,6 +54,10 @@ public class TrackEnrichment
 	String clueTier;
 	/** The wiki's note for that clue step, e.g. a quest requirement; null when there is none. */
 	String clueNote;
+	/** True when {@link #map} was taken from the location page rather than the track page. */
+	Boolean mapApprox;
+	/** The location page's own teleport hint, e.g. "Lassar Teleport"; null when none. */
+	String locationTeleport;
 
 	@Value
 	@Builder

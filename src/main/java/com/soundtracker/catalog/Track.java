@@ -26,6 +26,7 @@ package com.soundtracker.catalog;
 
 import lombok.Builder;
 import lombok.Value;
+import net.runelite.api.coords.WorldPoint;
 
 /**
  * One music track as the panel sees it: the game's own row plus whatever the wiki adds.
@@ -60,6 +61,23 @@ public class Track
 	public boolean hasMap()
 	{
 		return enrichment.getMap() != null;
+	}
+
+	/** True when the map point is the location page's pin rather than the track's own. */
+	public boolean isMapApprox()
+	{
+		return Boolean.TRUE.equals(enrichment.getMapApprox());
+	}
+
+	/** The unlock spot as a world point, or null when no map point is known. */
+	public WorldPoint mapPoint()
+	{
+		if (!hasMap())
+		{
+			return null;
+		}
+		TrackEnrichment.MapPoint m = enrichment.getMap();
+		return new WorldPoint(m.getX(), m.getY(), m.getPlane());
 	}
 
 	/** True when a Treasure Trails step (Cecilia in Falador Park) can ask the player to play this track. */
