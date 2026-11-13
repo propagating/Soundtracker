@@ -149,9 +149,9 @@ public class TrackCatalogTest
 		List<Track> tracks = catalog.snapshot();
 		assertEquals(VarPlayerID.MUSICMULTI_1, byName(tracks, "Sea Shanty 2").getVarp());
 		assertEquals(VarPlayerID.MUSICMULTI_2, byName(tracks, "Jungle Bells").getVarp());
-		// slot 27 is the last varp in the series today
-		lenient().when(client.getDBTableField(1, DBTableID.Music.COL_VARIABLE, 0)).thenReturn(new Object[]{27});
-		lenient().when(client.getVarpValue(VarPlayerID.MUSICMULTI_27)).thenReturn(1);
+		// slot 28 is the last varp in the series today
+		lenient().when(client.getDBTableField(1, DBTableID.Music.COL_VARIABLE, 0)).thenReturn(new Object[]{28});
+		lenient().when(client.getVarpValue(VarPlayerID.MUSICMULTI_28)).thenReturn(1);
 		catalog = new TrackCatalog(client, new EnrichmentStore(new Gson(), "/unused.json"));
 		catalog.load();
 		assertTrue(byName(catalog.snapshot(), "Sea Shanty 2").isUnlocked());
