@@ -456,7 +456,7 @@
   "name": "A Slayer's Feat (Dragon Slayer)",
   "location": "Crandor and Karamja Dungeon",
   "region": "Crandor and Karamja Dungeon",
-  "quest": "Dragon Slayer",
+  "quest": "Dragon Slayer I",
   "unlockdetail": null,
   "members": false,
   "map": {
@@ -1378,6 +1378,26 @@
   "entrance": null
  },
  {
+  "cacheid": 893,
+  "name": "Artifacts of Old",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked when fighting Ocellus in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4128,
+   "y": 5660,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Artifacts_of_Old",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": 247,
   "name": "Artistry",
   "location": "Mime Random event",
@@ -1391,6 +1411,26 @@
    "plane": 0
   },
   "wikiUrl": "https://oldschool.runescape.wiki/w/Artistry",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
+  "cacheid": 894,
+  "name": "Ascension",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked when fighting Ocellus on its third phase in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4128,
+   "y": 5673,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Ascension",
   "clueTier": null,
   "clueNote": null,
   "mapApprox": false,
@@ -1682,7 +1722,7 @@
   "location": "Rimmington",
   "region": "Rimmington",
   "quest": null,
-  "unlockdetail": "Unlocked around Rimmington, or at the coastline south of Rimmington and western side of Thurgo Peninsula when on classic mode.",
+  "unlockdetail": "Unlocked around Rimmington, or at it's southern coastline and western side of Thurgo Peninsula when on classic mode.",
   "members": false,
   "map": {
    "x": 2954,
@@ -2524,6 +2564,26 @@
   "entrance": null
  },
  {
+  "cacheid": 890,
+  "name": "Blade of Forgotten Justice",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked when fighting Ezekiel in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4060,
+   "y": 5535,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Blade_of_Forgotten_Justice",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": 498,
   "name": "Blistering Barnacles",
   "location": "Braindeath Island mountain",
@@ -2795,6 +2855,26 @@
    "plane": 0
   },
   "wikiUrl": "https://oldschool.runescape.wiki/w/Borderland",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
+  "cacheid": 888,
+  "name": "Bork's Beats",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked upon fighting Bork in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4196,
+   "y": 5599,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Bork%27s_Beats",
   "clueTier": null,
   "clueNote": null,
   "mapApprox": false,
@@ -3632,7 +3712,7 @@
   "location": "Varrock Square",
   "region": "Varrock Square",
   "quest": "Children of the Sun",
-  "unlockdetail": "Unlocked during the Children of the Sun quest, when Prince Itzla Arkan's delegation from Varlamore arrives in the Varrock Square.",
+  "unlockdetail": "Unlocked during the Children of the Sun quest, when Prince Itzla Arkan's delegation arrives in the Varrock Square.",
   "members": true,
   "map": {
    "x": 3213,
@@ -4808,6 +4888,26 @@
   }
  },
  {
+  "cacheid": 892,
+  "name": "Daughter of Darkness",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked when fighting Moia in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4060,
+   "y": 5663,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Daughter_of_Darkness",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": 576,
   "name": "Davy Jones' Locker",
   "location": "Underwater near Port Khazard",
@@ -5333,21 +5433,21 @@
  {
   "cacheid": null,
   "name": "Dorgesh-Kaan Nursery",
-  "location": "Dorgesh-Kaan",
-  "region": "Dorgesh-Kaan",
+  "location": "Dorgesh-Kaan nursery",
+  "region": "Dorgesh-Kaan nursery",
   "quest": null,
   "unlockdetail": null,
   "members": true,
   "map": {
-   "x": 2723,
-   "y": 5314,
-   "plane": 0
+   "x": 2743,
+   "y": 5339,
+   "plane": 1
   },
   "wikiUrl": "https://oldschool.runescape.wiki/w/Dorgesh-Kaan_Nursery",
   "clueTier": null,
   "clueNote": null,
   "mapApprox": true,
-  "locationTeleport": "Dorgesh-kaan spheres",
+  "locationTeleport": null,
   "entrance": null
  },
  {
@@ -5933,6 +6033,31 @@
   "mapApprox": false,
   "locationTeleport": null,
   "entrance": null
+ },
+ {
+  "cacheid": 897,
+  "name": "Elementary",
+  "location": null,
+  "region": null,
+  "quest": "The Writing's on the Wall",
+  "unlockdetail": "Unlocked once Sergeant Hudson lets you investigate Jack Holland's death",
+  "members": true,
+  "map": {
+   "x": 1748,
+   "y": 9936,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Elementary",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": {
+   "x": 1701,
+   "y": 3574,
+   "plane": 0,
+   "name": "Forthos Dungeon"
+  }
  },
  {
   "cacheid": null,
@@ -7206,6 +7331,26 @@
   "entrance": null
  },
  {
+  "cacheid": 896,
+  "name": "Forged Through Fire",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked when fighting Xarth in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4196,
+   "y": 5535,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Forged_Through_Fire",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": 436,
   "name": "Forgettable Melody",
   "location": "Red Axe Quest Base",
@@ -7601,7 +7746,7 @@
   "location": "East of the Farming Guild",
   "region": "Farming Guild",
   "quest": null,
-  "unlockdetail": "Unlocked around the Farming Guild and around the shack south of Mount Karuulm before partial completion of A Kingdom Divided.",
+  "unlockdetail": "Unlocked around the Farming Guild and around the shack south of Mount Karuulm before finding Rose in A Kingdom Divided.",
   "members": true,
   "map": {
    "x": 1273,
@@ -8147,7 +8292,7 @@
   "location": "Feldip Hills, Corsair Cove Dungeon",
   "region": "Feldip Hills",
   "quest": null,
-  "unlockdetail": "Unlocked in the Corsair Cove Dungeon west of Corsair Cove. It can also be unlocked near the swamp toad ponds in the Feldip Hills.",
+  "unlockdetail": "Unlocked in the Corsair Cove Dungeon west of Corsair Cove and near the swamp toad ponds in the Feldip Hills.",
   "members": false,
   "map": {
    "x": 2560,
@@ -8516,6 +8661,26 @@
   "clueNote": null,
   "mapApprox": true,
   "locationTeleport": "Fairy ring ()",
+  "entrance": null
+ },
+ {
+  "cacheid": 895,
+  "name": "Hellatine",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked when fighting Dreadnoth the Jellied in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4196,
+   "y": 5663,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Hellatine",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
   "entrance": null
  },
  {
@@ -9370,7 +9535,7 @@
   "location": "White Knights' Castle",
   "region": "White Knights' Castle",
   "quest": "While Guthix Sleeps",
-  "unlockdetail": "Unlocked during the While Guthix Sleeps quest, during the first interrogation attempt on the shady stranger in White Knights' Castle.",
+  "unlockdetail": "Unlocked during the While Guthix Sleeps quest, during the first interrogation of the shady stranger in White Knights' Castle.",
   "members": true,
   "map": {
    "x": 2974,
@@ -9466,6 +9631,26 @@
   "entrance": null
  },
  {
+  "cacheid": 891,
+  "name": "Into the Archive",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked upon entering The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4128,
+   "y": 5536,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Into_the_Archive",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": 849,
   "name": "Into the Blue",
   "location": "Shrouded Ocean",
@@ -9529,6 +9714,26 @@
    "plane": 0,
    "name": "Underground Pass"
   }
+ },
+ {
+  "cacheid": 886,
+  "name": "Intruder Vanquished (The Fractured Archive)",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": null,
+  "members": true,
+  "map": {
+   "x": 4125,
+   "y": 5585,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Intruder_Vanquished_%28The_Fractured_Archive%29",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": true,
+  "locationTeleport": null,
+  "entrance": null
  },
  {
   "cacheid": 441,
@@ -10118,13 +10323,22 @@
   "quest": "The Fremennik Isles",
   "unlockdetail": "Unlocked during The Fremennik Isles.",
   "members": true,
-  "map": null,
+  "map": {
+   "x": 2400,
+   "y": 10274,
+   "plane": 1
+  },
   "wikiUrl": "https://oldschool.runescape.wiki/w/King_of_the_Trolls",
   "clueTier": null,
   "clueNote": null,
-  "mapApprox": false,
+  "mapApprox": true,
   "locationTeleport": null,
-  "entrance": null
+  "entrance": {
+   "x": 2400,
+   "y": 3889,
+   "plane": 0,
+   "name": "Ice Troll Caves"
+  }
  },
  {
   "cacheid": null,
@@ -10856,7 +11070,7 @@
   "name": "Lonesome",
   "location": "Desert Mining Camp",
   "region": "Desert Mining Camp",
-  "quest": "Tourist Trap",
+  "quest": "The Tourist Trap",
   "unlockdetail": "Unlocked in the Desert Mining Camp during The Tourist Trap quest.",
   "members": true,
   "map": {
@@ -11722,7 +11936,7 @@
   "name": "Meanwhile. (Monkey Madness)",
   "location": null,
   "region": null,
-  "quest": "Monkey Madness",
+  "quest": "Monkey Madness I",
   "unlockdetail": null,
   "members": true,
   "map": null,
@@ -12079,7 +12293,7 @@
   "name": "Mission Over (Monkey Madness)",
   "location": "Banana plantation",
   "region": "Banana plantation",
-  "quest": "Monkey Madness",
+  "quest": "Monkey Madness I",
   "unlockdetail": null,
   "members": true,
   "map": {
@@ -12679,7 +12893,7 @@
   "location": "Nature Grotto",
   "region": "Nature Grotto",
   "quest": "Nature Spirit",
-  "unlockdetail": "Unlocked on the island of the the Nature Grotto in Mort Myre Swamp.",
+  "unlockdetail": "Unlocked on the island of the Nature Grotto in Mort Myre Swamp.",
   "members": true,
   "map": {
    "x": 3442,
@@ -12743,7 +12957,7 @@
   "name": "New Chapter (Monkey Madness)",
   "location": null,
   "region": null,
-  "quest": "Monkey Madness",
+  "quest": "Monkey Madness I",
   "unlockdetail": null,
   "members": true,
   "map": null,
@@ -12976,6 +13190,22 @@
    "plane": 0
   },
   "wikiUrl": "https://oldschool.runescape.wiki/w/Not_a_Moment_of_Relief",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
+  "cacheid": 901,
+  "name": "Not Forgotten",
+  "location": null,
+  "region": null,
+  "quest": "The Graveyard",
+  "unlockdetail": "Unlocked after Olaf the Bard sings to commemorate the dead and you are sent to free Ræun",
+  "members": true,
+  "map": null,
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Not_Forgotten",
   "clueTier": null,
   "clueNote": null,
   "mapApprox": false,
@@ -14374,6 +14604,22 @@
   "entrance": null
  },
  {
+  "cacheid": 903,
+  "name": "Rage of Ræun",
+  "location": "Prison of Ræun",
+  "region": "Prison of Ræun",
+  "quest": "The Graveyard",
+  "unlockdetail": null,
+  "members": true,
+  "map": null,
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Rage_of_R%C3%A6un",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": null,
   "name": "Raging Storm (Tempoross)",
   "location": "Tempoross Cove",
@@ -15129,7 +15375,7 @@
   "location": "North-east of Farming Guild",
   "region": "Farming Guild",
   "quest": "A Kingdom Divided",
-  "unlockdetail": "Unlocked during A Kingdom Divided, when the player discovers Rose in the basement of the shack at the base of Mount Karuulm.",
+  "unlockdetail": "Unlocked during A Kingdom Divided, when the player discovers Rose in the basement of the shack south of Mount Karuulm.",
   "members": true,
   "map": {
    "x": 1276,
@@ -16258,6 +16504,26 @@
   "entrance": null
  },
  {
+  "cacheid": 899,
+  "name": "Severed",
+  "location": "Ancient asylum",
+  "region": "Ancient asylum",
+  "quest": "Rag and Bone Man III",
+  "unlockdetail": "Unlocked in the Ancient asylum",
+  "members": true,
+  "map": {
+   "x": 1375,
+   "y": 4767,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Severed",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": true,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": 852,
   "name": "Shadow of the Ocean",
   "location": "Sunset Ocean",
@@ -16968,8 +17234,8 @@
  {
   "cacheid": 444,
   "name": "Soul Fall",
-  "location": "Soul Altar",
-  "region": "Soul Altar",
+  "location": "Soul Altar (Kourend)",
+  "region": "Soul Altar (Kourend)",
   "quest": null,
   "unlockdetail": "Unlocked upon reaching the Soul Altar in the northern part of Arceuus.",
   "members": true,
@@ -17240,7 +17506,7 @@
   "unlockdetail": null,
   "members": null,
   "map": null,
-  "wikiUrl": "https://oldschool.runescape.wiki/w/Spy_Games",
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Spy_Games_%28music_track%29",
   "clueTier": null,
   "clueNote": null,
   "mapApprox": false,
@@ -17460,7 +17726,7 @@
   "location": "Tree Gnome Village Dungeon",
   "region": "Tree Gnome Village Dungeon",
   "quest": "The Path of Glouphrie",
-  "unlockdetail": "Unlocked during the quest The Path of Glouphrie. It plays upon arriving in the storeroom within the Tree Gnome Village Dungeon.",
+  "unlockdetail": "Unlocked during the quest The Path of Glouphrie, Upon arriving in the storeroom within the Tree Gnome Village Dungeon.",
   "members": true,
   "map": {
    "x": 2784,
@@ -18504,6 +18770,26 @@
   "entrance": null
  },
  {
+  "cacheid": 887,
+  "name": "The Archive Guardian",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked upon fighting the Archive Guardian in The Fractured Archive.",
+  "members": true,
+  "map": {
+   "x": 4128,
+   "y": 5599,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/The_Archive_Guardian",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": null,
   "name": "The Avarrockians (Enakhra's Lament)",
   "location": "Enakhra's Temple",
@@ -18601,7 +18887,7 @@
   "location": "Castle Drakan",
   "region": "Castle Drakan",
   "quest": "The Blood Moon Rises",
-  "unlockdetail": "Unlocked upon entering the third fight with lowerniel Drakan.",
+  "unlockdetail": "Unlocked upon entering the third fight with Lowerniel Drakan.",
   "members": true,
   "map": null,
   "wikiUrl": "https://oldschool.runescape.wiki/w/The_Blood_Moon_Rises_%28music_track%29",
@@ -19637,6 +19923,22 @@
   "entrance": null
  },
  {
+  "cacheid": 900,
+  "name": "The Graveyard",
+  "location": null,
+  "region": null,
+  "quest": "The Graveyard",
+  "unlockdetail": "Unlocked when docking at The Graveyard",
+  "members": true,
+  "map": null,
+  "wikiUrl": "https://oldschool.runescape.wiki/w/The_Graveyard_%28music_track%29",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
   "cacheid": 846,
   "name": "The Great North",
   "location": "Northern Ocean",
@@ -19753,6 +20055,22 @@
   "clueTier": null,
   "clueNote": null,
   "mapApprox": true,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
+  "cacheid": 898,
+  "name": "The Horror",
+  "location": null,
+  "region": null,
+  "quest": "Rag and Bone Man III",
+  "unlockdetail": null,
+  "members": true,
+  "map": null,
+  "wikiUrl": "https://oldschool.runescape.wiki/w/The_Horror",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
   "locationTeleport": null,
   "entrance": null
  },
@@ -20350,7 +20668,7 @@
   "location": "Sophanem",
   "region": "Sophanem",
   "quest": "Beneath Cursed Sands",
-  "unlockdetail": "Unlocked during the Beneath Cursed Sands quest. After the quest's ending cutscene, when Pharaoh Kemesis makes an appearance.",
+  "unlockdetail": "Unlocked during the Beneath Cursed Sands quest. After the quest's ending cutscene.",
   "members": true,
   "map": {
    "x": 3297,
@@ -20687,15 +21005,11 @@
   "quest": "While Guthix Sleeps",
   "unlockdetail": "Unlocked during the While Guthix Sleeps quest, when the player first enters the Ancient Guthixian Temple.",
   "members": true,
-  "map": {
-   "x": 4097,
-   "y": 4419,
-   "plane": 0
-  },
+  "map": null,
   "wikiUrl": "https://oldschool.runescape.wiki/w/The_Sound_of_Guthix",
   "clueTier": null,
   "clueNote": null,
-  "mapApprox": true,
+  "mapApprox": false,
   "locationTeleport": null,
   "entrance": null
  },
@@ -20707,15 +21021,11 @@
   "quest": "While Guthix Sleeps",
   "unlockdetail": null,
   "members": true,
-  "map": {
-   "x": 4097,
-   "y": 4419,
-   "plane": 0
-  },
+  "map": null,
   "wikiUrl": "https://oldschool.runescape.wiki/w/The_Sound_of_Guthix_%28The_Stone%29",
   "clueTier": null,
   "clueNote": null,
-  "mapApprox": true,
+  "mapApprox": false,
   "locationTeleport": null,
   "entrance": null
  },
@@ -21130,7 +21440,7 @@
   "location": "Ruins of Ullek",
   "region": "Ruins of Ullek",
   "quest": "Beneath Cursed Sands",
-  "unlockdetail": "Unlocked during the Beneath Cursed Sands quest. It plays during the fight with the Champion of Scabaras and the Menaphite Akh.",
+  "unlockdetail": "Unlocked during the Beneath Cursed Sands quest, during the fight with the Champion of Scabaras and the Menaphite Akh.",
   "members": true,
   "map": {
    "x": 3412,
@@ -21624,7 +21934,7 @@
  {
   "cacheid": 836,
   "name": "Tranquillity",
-  "location": "Dognose Island, Shimmering Atoll, Wintumber Island, Here Be Minotaurs, Limbo",
+  "location": "Dognose Island, Shimmering Atoll, Wintumber Island, Minotaurs' Rest Cave, Limbo",
   "region": "Dognose Island",
   "quest": null,
   "unlockdetail": "Unlocked on Dognose Island, Shimmering Atoll, Wintumber Island, and Limbo.",
@@ -21843,7 +22153,7 @@
   "location": "Legends' Guild",
   "region": "Legends' Guild",
   "quest": null,
-  "unlockdetail": "Unlocked inside of the Legends' Guild, a small corner south of Keep Le Faye, or around the Legends' Guild when on classic mode.",
+  "unlockdetail": "Unlocked within the Legends' Guild & a small corner south of Keep Le Faye, or around the Legends' Guild when on classic mode.",
   "members": true,
   "map": {
    "x": 2729,
@@ -21851,6 +22161,26 @@
    "plane": 0
   },
   "wikiUrl": "https://oldschool.runescape.wiki/w/Trinity",
+  "clueTier": null,
+  "clueNote": null,
+  "mapApprox": false,
+  "locationTeleport": null,
+  "entrance": null
+ },
+ {
+  "cacheid": 889,
+  "name": "Triple Threat",
+  "location": "The Fractured Archive",
+  "region": "The Fractured Archive",
+  "quest": "The Fractured Archive (miniquest)",
+  "unlockdetail": "Unlocked when fighting the Dagon'hai Elder and Dagon'hai Monks.",
+  "members": true,
+  "map": {
+   "x": 4060,
+   "y": 5599,
+   "plane": 0
+  },
+  "wikiUrl": "https://oldschool.runescape.wiki/w/Triple_Threat",
   "clueTier": null,
   "clueNote": null,
   "mapApprox": false,
@@ -21921,7 +22251,11 @@
   "quest": null,
   "unlockdetail": "Unlocked in the Wilderness.",
   "members": false,
-  "map": null,
+  "map": {
+   "x": 2560,
+   "y": 2240,
+   "plane": 0
+  },
   "wikiUrl": "https://oldschool.runescape.wiki/w/Troubled",
   "clueTier": null,
   "clueNote": null,
@@ -23299,7 +23633,7 @@
   "location": "Wyrmscraig",
   "region": "Wyrmscraig",
   "quest": "Fallen From Grace",
-  "unlockdetail": "Unlocked during the quest Fallen From Grace when fighting the Mad Angel",
+  "unlockdetail": "Unlocked during the quest Fallen From Grace when fighting the Mad Angel.",
   "members": true,
   "map": {
    "x": 2530,
@@ -23584,22 +23918,6 @@
   "members": null,
   "map": null,
   "wikiUrl": "https://oldschool.runescape.wiki/w/Yama%27s_Horn",
-  "clueTier": null,
-  "clueNote": null,
-  "mapApprox": false,
-  "locationTeleport": null,
-  "entrance": null
- },
- {
-  "cacheid": 11488,
-  "name": "Yama's Jingle",
-  "location": null,
-  "region": null,
-  "quest": null,
-  "unlockdetail": null,
-  "members": true,
-  "map": null,
-  "wikiUrl": "https://oldschool.runescape.wiki/w/Yama%27s_Jingle",
   "clueTier": null,
   "clueNote": null,
   "mapApprox": false,
